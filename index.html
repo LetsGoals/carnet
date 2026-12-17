@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SnO95QhEr+qe53WYajW0Eer5OPnTmpotfKMuVL93uU4='; style-src 'sha256-CKANrjlb3WtNwSmjYY1UQqWkFJ7IFpiQBykTo/ufJQk='; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="format-detection" content="telephone=no">
+<title>Carnet d'entraînement</title>
+<style>:root{--acc:#0f766e;--acc2:#ccfbf1;--ink:#0f172a;--ink2:#475569;--mute:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--card:#fff;--ok:#15803d;--okb:#dcfce7;--warn:#b45309;--warnb:#fef3c7;--bad:#b91c1c;--badb:#fee2e2;--r:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--acc)}
+.pad{padding:16px}
+.wrap{max-width:640px;margin:0 auto;padding:12px 12px 96px}
+header.bar{position:sticky;top:0;z-index:5;background:var(--acc);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+header.bar h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.bar button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;min-height:40px;padding:0 12px}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.card h2{font-size:16px;margin:0 0 8px}
+.hint{color:var(--mute);font-size:14px}
+.small{font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.big{width:100%;min-height:54px;font-size:17px}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.skipon{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.modon{background:var(--warn);border-color:var(--warn);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--acc)}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;background:var(--bg);color:var(--ink2)}
+.chip.ok{background:var(--okb);color:var(--ok)}
+.chip.warn{background:var(--warnb);color:var(--warn)}
+.chip.bad{background:var(--badb);color:var(--bad)}
+.chip.acc{background:var(--acc2);color:var(--acc)}
+.list .it{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.list .it:first-child{border-top:0}
+.list .it .t{font-weight:600}
+.alert{border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.alert.warn{background:var(--warnb);color:#78350f}
+.alert.bad{background:var(--badb);color:#7f1d1d}
+.alert.ok{background:var(--okb);color:#14532d}
+.alert.info{background:#e0f2fe;color:#0c4a6e}
+.blk{margin:16px 0 8px;font-weight:700;color:var(--acc);display:flex;gap:8px;align-items:center}
+.circ{background:#f0fdfa;border:1px dashed #99f6e4;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:15px}
+.ex{border-left:4px solid var(--line)}
+.ex.st-ok{border-left-color:var(--ok)}
+.ex.st-mod{border-left-color:var(--warn)}
+.ex.st-skip{border-left-color:var(--bad)}
+.ex .nm{font-weight:700;font-size:17px}
+.ex .pr{font-size:16px;margin:4px 0}
+.ex .meta{font-size:14px;color:var(--ink2);margin:4px 0}
+.ex .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+details{margin-top:6px}
+summary{color:var(--acc);font-size:14px;cursor:pointer}
+.sets{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:6px;align-items:center;margin-top:8px}
+.sets input,.fld input,.fld textarea,.fld select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.fld{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:14px;color:var(--ink2)}
+.fld textarea{min-height:80px;resize:vertical}
+.rpe{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+.rpe .btn{min-height:44px;padding:0}
+.reasons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.kpi b{display:block;font-size:24px}
+.kpi span{font-size:12px;color:var(--mute)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:110px;margin:8px 0 4px}
+.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mute)}
+.chart .b{width:100%;background:#99f6e4;border-radius:6px 6px 0 0;min-height:2px}
+.chart .c.now .b{background:var(--acc)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.badge{border-radius:12px;padding:10px 6px;text-align:center;background:var(--bg);font-size:12px;color:var(--mute)}
+.badge i{display:block;font-style:normal;font-size:26px;filter:grayscale(1);opacity:.45}
+.badge.got{background:#fef9c3;color:#713f12;font-weight:600}
+.badge.got i{filter:none;opacity:1}
+.test{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);gap:8px}
+.test:first-child{border-top:0}
+.up{color:var(--ok);font-weight:700}
+.down{color:var(--bad);font-weight:700}
+.stick{position:fixed;left:0;right:0;bottom:0;background:rgba(241,245,249,.96);padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:6}
+.stick .in{max-width:640px;margin:0 auto;display:flex;gap:8px}
+#timer{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9;background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;max-width:616px;margin:0 auto}
+#timer[hidden]{display:none}
+#timer b{font-size:26px;font-variant-numeric:tabular-nums;flex:1}
+#timer.done{background:var(--ok)}
+#timer button{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;min-height:40px;padding:0 12px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90%;z-index:10;text-align:center}
+#toast.on{opacity:1}
+textarea.code{width:100%;min-height:120px;font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:8px}
+.prof{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.empty{text-align:center;color:var(--mute);padding:24px 8px}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+.mt0{margin-top:0}
+.mt6{margin-top:6px}
+.mt8{margin-top:8px}
+.mt10{margin-top:10px}
+</style>
+</head>
+<body>
+<div id="app"><noscript><p class="pad">Ce carnet a besoin de JavaScript : ouvre le lien dans Safari (iPhone) ou Chrome (Android).</p></noscript></div>
+<div id="timer" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ---- shared/packet.js ---- */
+/* ============ Format commun Coach Planner ⇄ Carnet (téléphone) ============
+   Ce fichier est inclus tel quel dans Coach Planner ET dans la page Carnet : les deux lisent et écrivent
+   exactement le même format, ils ne peuvent pas diverger.
+   - Paquet (Coach Planner → téléphone) : placé dans le lien, après le « # » (jamais envoyé à l'hébergeur).
+   - Retour (téléphone → Coach Planner) : code collé depuis WhatsApp, précédé de « CPR: ».
+   Forme d'un code : <P|R><version><z|j>.<données base64url>.<somme de contrôle CRC-32>
+   z = JSON compressé (deflate, format zlib : le plus largement pris en charge), j = JSON brut (navigateur sans compression).
+   Tout ce qui est lu est reconstruit champ par champ (liste blanche) avec des longueurs maximales :
+   une clé inconnue est ignorée, une valeur de mauvaise forme est vidée. */
+const PK = (() => {
+  const VERSION = 1;
+  const LIM = {token: 60000, json: 300000, sessions: 40, blocks: 20, items: 40, sets: 30, weeks: 12, tests: 8};
+  const REASONS = ['fatigue', 'temps', 'materiel', 'dur', 'douleur', 'remplace', 'autre'];
+
+  /* ---------- encodage ---------- */
+  const utf8 = s => new TextEncoder().encode(s);
+  function b64uEnc(bytes) {
+    let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64uDec(t) {
+    if (!/^[A-Za-z0-9_-]*$/.test(t)) throw new Error('caractères inattendus');
+    t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '=';
+    const s = atob(t), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b;
+  }
+  let CRC_T = null;
+  function crc32(str) {
+    if (!CRC_T) { CRC_T = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC_T[n] = c >>> 0; } }
+    const b = utf8(String(str)); let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 0xFF] ^ (c >>> 8);
+    return ((c ^ 0xFFFFFFFF) >>> 0).toString(16).padStart(8, '0');
+  }
+  const canZip = () => typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
+  async function deflate(str) { return new Uint8Array(await new Response(new Blob([utf8(str)]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer()); }
+  /* décompression avec plafond : un code piégé ne peut pas faire gonfler la mémoire */
+  async function inflate(bytes, max) {
+    const rd = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+    const parts = []; let n = 0;
+    for (;;) { const {done, value} = await rd.read(); if (done) break; n += value.length; if (n > max) { try { rd.cancel(); } catch (e) {} throw new Error('contenu trop volumineux'); } parts.push(value); }
+    const out = new Uint8Array(n); let o = 0; parts.forEach(p => { out.set(p, o); o += p.length; });
+    return new TextDecoder('utf-8', {fatal: true}).decode(out);
+  }
+  async function encode(kind, obj) {
+    const json = JSON.stringify(obj); if (json.length > LIM.json) throw new Error('trop de contenu (réduis le nombre de séances)');
+    const z = canZip(); const bytes = z ? await deflate(json) : utf8(json);
+    return `${kind}${VERSION}${z ? 'z' : 'j'}.${b64uEnc(bytes)}.${crc32(json)}`;
+  }
+  async function decode(kind, token) {
+    token = String(token || '').replace(/\s+/g, '');
+    if (!token) throw new Error('code vide');
+    if (token.length > LIM.token) throw new Error('code trop long');
+    const m = token.match(/^([PR])(\d{1,3})([zj])\.([A-Za-z0-9_-]+)\.([0-9a-f]{8})$/);
+    if (!m) throw new Error('code non reconnu ou incomplet (message coupé ?)');
+    if (m[1] !== kind) throw new Error(kind === 'P' ? 'ce code est un retour, pas un programme' : 'ce code est un programme, pas un retour');
+    const ver = Number(m[2]); if (ver > VERSION) throw new Error('code créé par une version plus récente : mets à jour l\'application');
+    if (m[3] === 'z' && !canZip()) throw new Error('navigateur trop ancien pour lire ce code (mets-le à jour)');
+    let json;
+    try { const bytes = b64uDec(m[4]); json = m[3] === 'z' ? await inflate(bytes, LIM.json) : new TextDecoder('utf-8', {fatal: true}).decode(bytes); }
+    catch (e) { throw new Error(/volumineux/.test(e.message) ? e.message : 'code abîmé (message coupé ou modifié ?)'); }
+    if (json.length > LIM.json) throw new Error('contenu trop volumineux');
+    if (crc32(json) !== m[5]) throw new Error('code abîmé (somme de contrôle incorrecte)');
+    let obj; try { obj = JSON.parse(json); } catch (e) { throw new Error('contenu illisible'); }
+    return {ver, obj};
+  }
+  /* repère les codes de retour dans un message collé (plusieurs possibles) */
+  function findReturns(text) {
+    const flat = String(text || '').slice(0, LIM.token * 6).replace(/\s+/g, '');
+    const out = []; const re = /CPR:(R\d{1,3}[zj]\.[A-Za-z0-9_-]+\.[0-9a-f]{8})/g; let m;
+    while ((m = re.exec(flat))) out.push(m[1]);
+    return out;
+  }
+
+  /* ---------- nettoyage par liste blanche ---------- */
+  const ob = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+  const ar = (v, max) => (Array.isArray(v) ? v.slice(0, max) : []);
+  const str = (v, max) => (typeof v === 'string' ? v : typeof v === 'number' && isFinite(v) ? String(v) : '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').slice(0, max);
+  const id = v => (typeof v === 'string' && /^[A-Za-z0-9_.:\-]{1,80}$/.test(v) ? v : '');
+  const int = (v, lo, hi) => { const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN; return Number.isFinite(n) && n >= lo && n <= hi ? Math.round(n) : null; };
+  const dec = (v, lo, hi) => { const n = typeof v === 'number' ? v : NaN; return Number.isFinite(n) && n >= lo && n <= hi ? Math.round(n * 100) / 100 : null; };
+  const day = v => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '');
+  const hm = v => (typeof v === 'string' && /^\d{2}:\d{2}$/.test(v) ? v : '');
+  const one = (v, list, def) => (list.includes(v) ? v : def);
+  /* vidéo : seules les adresses YouTube sont gardées, reconstruites à partir de l'identifiant */
+  const video = v => { const m = typeof v === 'string' && v.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})(?:[?&#][\w=&%.-]*)?$/); return m ? 'https://www.youtube.com/watch?v=' + m[1] : ''; };
+  const sets = v => ar(v, LIM.sets).map(z => ({r: str(ob(z).r, 12), l: str(ob(z).l, 12)}));
+
+  function cleanItem(o) {
+    o = ob(o); return {id: id(o.id), n: str(o.n, 120), k: one(o.k, ['run', 'exo'], 'exo'), pr: str(o.pr, 300), eq: str(o.eq, 80), no: str(o.no, 500), op: str(o.op, 500), cu: str(o.cu, 500), v: video(o.v), lt: str(o.lt, 140), rs: str(o.rs, 20), u: str(o.u, 6), ps: sets(o.ps)};
+  }
+  function cleanBlock(o) {
+    o = ob(o); return {id: id(o.id), n: str(o.n, 80), ci: o.ci === true, f: str(o.f, 30), x: str(o.x, 600), ro: int(o.ro, 0, 100), i: ar(o.i, LIM.items).map(cleanItem).filter(x => x.id)};
+  }
+  function cleanSession(o) {
+    o = ob(o); return {id: id(o.id), c: id(o.c), cn: str(o.cn, 40), r: int(o.r, 0, 1e6) || 0, d: day(o.d), h: hm(o.h), t: str(o.t, 120), du: int(o.du, 0, 600), rp: int(o.rp, 0, 10), ins: str(o.ins, 1500), mo: one(o.mo, ['p', 'a'], 'a'), b: ar(o.b, LIM.blocks).map(cleanBlock)};
+  }
+  function cleanG(o) {
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return null; return {
+      wk: ar(o.wk, LIM.weeks).map(w => ({w: str(ob(w).w, 12), l: int(ob(w).l, 0, 1e6) || 0, n: int(ob(w).n, 0, 50) || 0})),
+      ac: dec(o.ac, 0, 20), z: one(o.z, ['leger', 'ok', 'haut', 'tres'], ''), st: int(o.st, 0, 520) || 0, to: int(o.to, 0, 1e5) || 0, ra: int(o.ra, 0, 500), fw: int(o.fw, 0, 520) || 0,
+      te: ar(o.te, LIM.tests).map(t => ({n: str(ob(t).n, 40), u: str(ob(t).u, 12), a: dec(ob(t).a, -1e6, 1e6), b: dec(ob(t).b, -1e6, 1e6), low: ob(t).low === true})).filter(t => t.n && t.a != null && t.b != null)};
+  }
+  function cleanPacket(o) {
+    o = ob(o); if (o.f !== 'cpk') throw new Error('ce lien ne contient pas de programme');
+    const p = ob(o.p);
+    return {f: 'cpk', v: int(o.v, 1, 999) || 1, m: one(o.m, ['c', 'a'], 'a'), p: {id: id(p.id), n: str(p.n, 40), t: one(p.t, ['tu', 'vous'], 'tu')}, c: str(o.c, 60), at: str(o.at, 25),
+      s: ar(o.s, LIM.sessions).map(cleanSession).filter(s => s.id), g: cleanG(o.g)};
+  }
+  function cleanReturnItem(o) {
+    o = ob(o); return {id: id(o.id), st: one(o.st, ['ok', 'mod', 'skip'], ''), sets: sets(o.sets), du: str(o.du, 20), di: str(o.di, 10), pa: str(o.pa, 10), rs: one(o.rs, REASONS, ''), nt: str(o.nt, 300)};
+  }
+  function cleanReturn(o) {
+    o = ob(o); if (o.f !== 'cpr') throw new Error('ce code ne contient pas de retour');
+    return {f: 'cpr', v: int(o.v, 1, 999) || 1, m: one(o.m, ['c', 'a'], 'a'), p: id(o.p), at: str(o.at, 25),
+      s: ar(o.s, LIM.sessions).map(x => { x = ob(x); return {id: id(x.id), c: id(x.c), r: int(x.r, 0, 1e6) || 0, dd: day(x.dd), st: one(x.st, ['done', 'skip'], ''), rpe: int(x.rpe, 0, 10), du: int(x.du, 1, 600), pain: x.pain === true, cm: str(x.cm, 1000),
+        it: ar(x.it, LIM.items * 3).map(cleanReturnItem).filter(i => i.id && i.st), bk: ar(x.bk, LIM.blocks).map(b => ({id: id(ob(b).id), fr: int(ob(b).fr, 0, 100)})).filter(b => b.id && b.fr != null)}; }).filter(x => x.id && x.st)};
+  }
+
+  return {VERSION, LIM, REASONS, encode, decode, findReturns, crc32, cleanPacket, cleanReturn, cleanSession, video};
+})();
+
+/* ---- carnet.js ---- */
+/* ============ Carnet d'entraînement (téléphone) ============
+   Page fixe, sans serveur ni compte : le programme arrive dans le lien (après le « # »), est gardé dans le
+   navigateur du téléphone, et le retour repart par un message (WhatsApp…) que le coach colle dans Coach Planner.
+   - Aucune connexion (politique de sécurité : connect-src 'none'), aucun script ou style extérieur.
+   - Aucun code dans le HTML : les boutons portent data-a="action", un seul écouteur par type d'événement.
+   - Tout texte affiché passe par esc() ; tout ce qui est lu (lien, mémoire du téléphone) est nettoyé par PK. */
+(function () {
+  'use strict';
+  const KEY = 'carnet.v1';
+  const app = document.getElementById('app');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const toD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const addDays = (s, n) => { const d = toD(s); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const JOURS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'], MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const fmtDL = s => { if (!s) return ''; const d = toD(s); return `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}`; };
+  const fmtD = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return `${d}/${m}`; };
+  const REASONS = {fatigue: 'Fatigue', temps: 'Pas le temps', materiel: 'Pas le matériel', dur: 'Trop difficile', douleur: 'Douleur / gêne', autre: 'Autre'};
+  const RPE = ['Repos', 'Très très facile', 'Facile', 'Modéré', 'Un peu difficile', 'Difficile', 'Difficile +', 'Très difficile', 'Très très difficile', 'Quasi maximal', 'Maximal'];
+
+  /* ---------- mémoire du téléphone ---------- */
+  let ST = {v: 1, prof: {}, res: {}, cur: ''};
+  function load() {
+    try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!o || typeof o !== 'object') return;
+      Object.keys(o.prof || {}).forEach(k => { const p = o.prof[k]; if (!p || typeof p !== 'object') return; let pk;
+        try { pk = PK.cleanPacket({f: 'cpk', m: p.m, p: {id: p.id, n: p.n, t: p.t}, c: p.c, at: p.at, s: Object.values(p.sess || {}), g: p.g}); } catch (e) { return; }
+        if (pk.p.id) ST.prof[pk.p.id] = {id: pk.p.id, n: pk.p.n, t: pk.p.t, c: pk.c, m: pk.m, at: pk.at, g: pk.g, sess: Object.fromEntries(pk.s.map(s => [s.id, s]))}; });
+      Object.keys(o.res || {}).forEach(k => { const r = cleanRes(o.res[k]); if (r) ST.res[r.sid] = r; });
+      if (typeof o.cur === 'string' && ST.prof[o.cur]) ST.cur = o.cur;
+    } catch (e) { console.warn(e); }
+  }
+  function cleanRes(o) {
+    if (!o || typeof o !== 'object') return null;
+    const sid = typeof o.sid === 'string' && /^[A-Za-z0-9_.:\-]{1,80}$/.test(o.sid) ? o.sid : ''; if (!sid) return null;
+    const ret = PK.cleanReturn({f: 'cpr', s: [{id: sid, c: o.c, r: o.r, dd: o.dd, st: o.st || 'done', rpe: o.rpe, du: o.du, pain: o.pain, cm: o.cm,
+      it: Object.entries(o.it || {}).map(([id, x]) => Object.assign({}, x, {id})), bk: Object.entries(o.bk || {}).map(([id, fr]) => ({id, fr}))}]}).s[0];
+    if (!ret) return null;
+    const it = {}; ret.it.forEach(x => { it[x.id] = {st: x.st, sets: x.sets, du: x.du, di: x.di, pa: x.pa, rs: x.rs, nt: x.nt}; });
+    const bk = {}; ret.bk.forEach(x => { bk[x.id] = x.fr; });
+    return {sid, pid: typeof o.pid === 'string' ? o.pid.slice(0, 80) : '', c: ret.c, r: ret.r, st: ['done', 'skip'].includes(o.st) ? o.st : '', dd: ret.dd, rpe: ret.rpe, du: ret.du, pain: o.pain === true ? true : o.pain === false ? false : null, cm: ret.cm, it, bk,
+      sent: typeof o.sent === 'string' ? o.sent.slice(0, 25) : '', upd: typeof o.upd === 'string' ? o.upd.slice(0, 25) : ''};
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { toast('⚠ Mémoire du téléphone pleine ou bloquée : envoie ton retour tout de suite.'); } }
+
+  /* ---------- lien reçu ---------- */
+  async function receive(token) {
+    const {obj} = await PK.decode('P', token); const pk = PK.cleanPacket(obj);
+    if (!pk.p.id) throw new Error('lien sans destinataire');
+    const pid = pk.p.id; const P = ST.prof[pid] || (ST.prof[pid] = {id: pid, sess: {}});
+    Object.assign(P, {n: pk.p.n, t: pk.p.t, c: pk.c, m: pk.m});
+    if (!P.at || pk.at >= P.at) { P.at = pk.at; if (pk.g) P.g = pk.g; }
+    let added = 0, updated = 0, older = 0;
+    pk.s.forEach(s => { const old = P.sess[s.id]; if (!old) { P.sess[s.id] = s; added++; } else if (s.r > old.r) { P.sess[s.id] = s; updated++; } else if (s.r < old.r) older++; else P.sess[s.id] = s; });
+    /* ménage : séances envoyées depuis plus de 60 jours */
+    const lim = addDays(today(), -60);
+    Object.values(P.sess).forEach(s => { const r = ST.res[s.id]; if (s.d && s.d < lim && (!r || r.sent)) { delete P.sess[s.id]; delete ST.res[s.id]; } });
+    ST.cur = pid; save();
+    return {n: pk.s.length, added, updated, older};
+  }
+
+  /* ---------- outils ---------- */
+  const prof = () => ST.prof[ST.cur] || null;
+  const isCoach = () => (prof() || {}).m === 'c';
+  const T = (tu, vous) => ((prof() || {}).t === 'vous' && !isCoach() ? vous : tu);
+  const items = s => s.b.flatMap(b => b.i);
+  function res(s, create) { let r = ST.res[s.id]; if (!r && create) r = ST.res[s.id] = {sid: s.id, pid: ST.cur, c: s.c, r: s.r, st: '', dd: '', rpe: null, du: null, pain: null, cm: '', it: {}, bk: {}, sent: '', upd: ''}; if (r && create) { r.r = Math.max(r.r || 0, s.r); r.upd = new Date().toISOString(); } return r; }
+  function status(s) { const r = ST.res[s.id]; if (!r) return ['À faire', '']; if (r.sent && r.upd <= r.sent) return r.st === 'skip' ? ['Non faite · envoyé', 'bad'] : ['Envoyé ✓', 'ok'];
+    if (r.st === 'done') return ['Faite · à envoyer', 'warn']; if (r.st === 'skip') return ['Non faite · à envoyer', 'warn']; return Object.keys(r.it).length ? ['En cours', 'acc'] : ['À faire', '']; }
+  const unsent = () => Object.values(ST.res).filter(r => r.pid === ST.cur && r.st && (!r.sent || r.upd > r.sent) && prof() && prof().sess[r.sid]);
+  function restSec(t) { t = String(t || '').toLowerCase().replace(',', '.').trim(); if (!t) return null; let m;
+    if ((m = t.match(/^(\d+)\s*(?:min|mn|')\s*(\d+)?/))) return Number(m[1]) * 60 + (Number(m[2]) || 0);
+    if ((m = t.match(/^(\d+):(\d{1,2})$/))) return Number(m[1]) * 60 + Number(m[2]);
+    if ((m = t.match(/^(\d+(?:\.\d+)?)\s*(?:s|sec)/))) return Math.round(Number(m[1]));
+    if ((m = t.match(/^(\d+)$/))) { const n = Number(m[1]); return n >= 10 ? n : n * 60; } return null; }
+  let toastT = null;
+  function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+
+  /* ---------- écrans ---------- */
+  const V = {view: 'home', sid: '', err: ''};
+  function render() {
+    const P = prof(); let h = '';
+    if (!P) h = viewWelcome(); else if (V.view === 'sess' && P.sess[V.sid]) h = viewSession(P.sess[V.sid]); else if (V.view === 'send') h = viewSend(); else if (V.view === 'paste') h = viewPaste(); else { V.view = 'home'; h = viewHome(P); }
+    app.innerHTML = h; after();
+  }
+  function bar(title, back) { return `<header class="bar">${back ? '<button data-a="home" aria-label="Retour">←</button>' : ''}<h1>${esc(title)}</h1></header>`; }
+  function viewWelcome() {
+    return `${bar('Carnet d\'entraînement')}<div class="wrap">${V.err ? `<div class="alert bad">${esc(V.err)}</div>` : ''}<div class="card"><h2>Bienvenue 👋</h2><p>Ce carnet affiche le programme envoyé par ton coach. Ouvre le lien reçu (WhatsApp, e-mail…) : tes séances apparaîtront ici.</p><p class="hint">Rien n'est envoyé sur internet : le programme est dans le lien, et ton retour part par un message que tu envoies toi-même.</p></div>
+      <button class="btn" data-a="paste">📥 Coller un lien reçu</button></div>`;
+  }
+  function viewHome(P) {
+    const coach = P.m === 'c', S0 = Object.values(P.sess), t = today();
+    const open = S0.filter(s => { const r = ST.res[s.id]; return !r || !r.st; }).sort((a, b) => (a.d || '9999').localeCompare(b.d || '9999'));
+    const done = S0.filter(s => { const r = ST.res[s.id]; return r && r.st; }).sort((a, b) => ((ST.res[b.id].dd || b.d || '')).localeCompare(ST.res[a.id].dd || a.d || ''));
+    const U = unsent(), profs = Object.values(ST.prof);
+    const row = s => { const [l, k] = status(s); return `<div class="it" data-a="open" data-x="${esc(s.id)}" role="button" tabindex="0"><div class="sp"><div class="t">${esc(s.t || 'Séance')}</div><div class="hint">${coach && s.cn ? esc(s.cn) + ' · ' : ''}${s.d ? (s.d === t ? 'aujourd\'hui' : fmtDL(s.d)) + (s.h ? ' · ' + esc(s.h) : '') : 'quand tu veux'}${s.du ? ' · ' + s.du + ' min' : ''}</div></div><span class="chip ${k}">${esc(l)}</span></div>`; };
+    return `${bar(coach ? 'Mes séances du jour' : `Carnet de ${P.n || ''}`)}<div class="wrap">
+      ${V.err ? `<div class="alert bad">${esc(V.err)}</div>` : ''}
+      ${profs.length > 1 ? `<div class="prof">${profs.map(p => `<button class="btn sm ${p.id === ST.cur ? 'on' : ''}" data-a="prof" data-x="${esc(p.id)}">${p.m === 'c' ? '📋 Coach' : esc(p.n || 'Carnet')}</button>`).join('')}</div>` : ''}
+      ${!coach ? `<p class="hint">${esc(T(`Salut ${P.n || ''} 👋 Voici ton programme. Touche une séance pour l'ouvrir.`, `Bonjour ${P.n || ''} 👋 Voici votre programme. Touchez une séance pour l'ouvrir.`))}</p>` : ''}
+      ${U.length ? `<div class="card"><div class="alert warn">${U.length} séance(s) ${T('à envoyer à ton coach', 'à envoyer à votre coach')}.</div><button class="btn pri big" data-a="send">📤 ${coach ? 'Envoyer à Coach Planner' : T('Envoyer à mon coach', 'Envoyer à mon coach')} (${U.length})</button></div>` : ''}
+      <div class="card"><h2>${coach ? 'Séances' : T('À faire', 'À faire')}</h2>${open.length ? `<div class="list">${open.map(row).join('')}</div>` : `<div class="empty">${coach ? 'Aucune séance en cours.' : T('Tout est fait 💪 Ton coach t\'enverra la suite.', 'Tout est fait 💪 Votre coach vous enverra la suite.')}</div>`}</div>
+      ${!coach && P.g ? viewGame(P.g) : ''}
+      ${done.length ? `<div class="card"><h2>Déjà faites</h2><div class="list">${done.slice(0, 20).map(row).join('')}</div></div>` : ''}
+      <div class="card small"><p class="hint mt0">${esc(T('Garde le message de ton coach : rouvre le lien à chaque séance, et envoie ton retour à la fin. Le carnet est gardé sur ce téléphone, sans compte et sans envoi sur internet.', 'Gardez le message de votre coach : rouvrez le lien à chaque séance, et envoyez votre retour à la fin. Le carnet est gardé sur ce téléphone, sans compte et sans envoi sur internet.'))}</p>
+        <div class="row"><button class="btn sm" data-a="paste">📥 Coller un lien</button><span class="sp"></span><button class="btn sm ghost" data-a="wipe">Effacer ce carnet</button></div></div></div>`;
+  }
+  function viewGame(g) {
+    const pend = unsent().filter(r => r.st === 'done').length, total = g.to + pend;
+    const zone = {ok: ['ok', T('✅ Charge dans la bonne zone : continue comme ça.', '✅ Charge dans la bonne zone : continuez comme ça.')], leger: ['info', T('🟦 Semaine plus légère que d\'habitude.', '🟦 Semaine plus légère que d\'habitude.')], haut: ['warn', T('🟧 Semaine plus chargée que d\'habitude : soigne ta récup (sommeil, hydratation).', '🟧 Semaine plus chargée que d\'habitude : soignez votre récupération (sommeil, hydratation).')], tres: ['bad', T('🟥 Gros pic de charge : parles-en à ton coach avant d\'en rajouter.', '🟥 Gros pic de charge : parlez-en à votre coach avant d\'en rajouter.')]}[g.z];
+    const B = [['🌱', 'Première séance', total >= 1, 1 - total], ['💪', '5 séances', total >= 5, 5 - total], ['🏅', '10 séances', total >= 10, 10 - total], ['🥈', '25 séances', total >= 25, 25 - total], ['🥇', '50 séances', total >= 50, 50 - total], ['🏆', '100 séances', total >= 100, 100 - total],
+      ['🔥', '3 semaines de suite', g.st >= 3, 3 - g.st], ['⚡', '6 semaines de suite', g.st >= 6, 6 - g.st], ['🚀', '12 semaines de suite', g.st >= 12, 12 - g.st], ['✅', '1 semaine complète', g.fw >= 1, 1 - g.fw], ['🎯', '4 semaines complètes', g.fw >= 4, 4 - g.fw], ['💎', '10 semaines complètes', g.fw >= 10, 10 - g.fw]];
+    const mx = Math.max(1, ...g.wk.map(w => w.l));
+    return `<div class="card"><h2>📈 ${T('Ta progression', 'Votre progression')}</h2>
+      <div class="kpis"><div class="kpi"><b>🔥 ${g.st}</b><span>semaine(s) de suite</span></div><div class="kpi"><b>${total}</b><span>séances faites${pend ? ` (dont ${pend} à envoyer)` : ''}</span></div><div class="kpi"><b>${g.ra != null ? g.ra + ' %' : '–'}</b><span>du programme réalisé (4 sem.)</span></div></div></div>
+      ${g.wk.length ? `<div class="card"><h2>${T('Ta charge par semaine', 'Votre charge par semaine')}</h2><div class="chart">${g.wk.map((w, i) => `<div class="c ${i === g.wk.length - 1 ? 'now' : ''}"><div class="b" data-h="${Math.round(w.l / mx * 100)}"></div>${esc(w.w)}</div>`).join('')}</div>
+        <p class="hint small">Charge = effort ressenti × durée des séances.</p>${zone ? `<div class="alert ${zone[0]}">${esc(zone[1])}</div>` : ''}</div>` : ''}
+      <div class="card"><h2>🏅 Badges</h2><div class="badges">${B.map(([i, l, got, left]) => `<div class="badge ${got ? 'got' : ''}"><i>${i}</i>${esc(l)}${got ? '' : `<br><span class="small">encore ${left}</span>`}</div>`).join('')}</div></div>
+      ${g.te.length ? `<div class="card"><h2>🧪 ${T('Tes tests', 'Vos tests')}</h2>${g.te.map(x => { const d = Math.round((x.b - x.a) * 10) / 10, good = x.low ? d < 0 : d > 0;
+        return `<div class="test"><span>${esc(x.n)}</span><span>${esc(String(x.a))} → <b>${esc(String(x.b))}</b> ${esc(x.u)} ${d ? `<span class="${good ? 'up' : 'down'}">${d > 0 ? '+' : ''}${esc(String(d))}</span>` : ''}</span></div>`; }).join('')}</div>` : ''}`;
+  }
+  function viewSession(s) {
+    const r = res(s, false) || {it: {}, bk: {}}, coach = isCoach(), locked = r.st && r.sent && r.upd <= r.sent;
+    const blocks = s.b.map((b, bi) => { const L = String.fromCharCode(65 + (bi % 26));
+      const circ = b.ci ? `<div class="circ"><b>🔁 ${esc(b.f || 'Circuit')}</b><br>${esc(b.x)}${b.ro ? `<div class="row mt8"><span>${b.f === 'Biset / superset' ? 'Séries' : 'Tours'} faits</span><span class="sp"></span><button class="btn sm" data-a="round" data-x="${esc(b.id)}" data-d="-1" aria-label="Un de moins">−</button><b data-rounds="${esc(b.id)}">${r.bk[b.id] != null ? r.bk[b.id] : b.ro}</b> / ${b.ro}<button class="btn sm" data-a="round" data-x="${esc(b.id)}" data-d="1" aria-label="Un de plus">＋</button></div>` : ''}</div>` : '';
+      return `<div class="blk">${L} · ${esc(b.n)}</div>${circ}${b.i.map((it, ii) => viewItem(s, b, it, `${L}${ii + 1}`, r.it[it.id] || null, coach)).join('')}`; }).join('');
+    const rpe = r.rpe;
+    return `${bar(s.t || 'Séance', true)}<div class="wrap">
+      <div class="card"><div class="hint">${coach && s.cn ? esc(s.cn) + ' · ' : ''}${s.d ? fmtDL(s.d) : 'quand tu veux'}${s.du ? ' · ⏱ ' + s.du + ' min' : ''}${s.rp != null ? ' · effort visé ' + s.rp + '/10' : ''}</div>
+        ${s.ins ? `<p class="mt8">💬 ${esc(s.ins).replace(/\n/g, '<br>')}</p>` : ''}
+        ${locked ? `<div class="alert ok mt10">Retour envoyé ✓. Tu peux encore corriger puis renvoyer.</div>` : ''}
+        <div class="row mt10"><button class="btn sm" data-a="allok">✓ Tout comme prévu</button></div></div>
+      ${blocks}
+      <div class="card"><h2>${coach ? 'Fin de séance' : T('Après la séance', 'Après la séance')}</h2>
+        <div class="fld">${coach ? 'Effort ressenti par le coaché (0 à 10)' : T('Effort ressenti (0 = repos, 10 = maximal)', 'Effort ressenti (0 = repos, 10 = maximal)')}<div class="rpe">${RPE.map((l, i) => `<button class="btn ${rpe === i ? 'on' : ''}" data-a="rpe" data-x="${i}" title="${esc(l)}">${i}</button>`).join('')}</div><span class="small" data-rpelabel>${rpe != null ? esc(RPE[rpe]) : ''}</span></div>
+        <label class="fld">Durée réelle (min)<input type="number" inputmode="numeric" min="1" max="600" data-f="du" value="${r.du != null ? r.du : ''}" placeholder="${s.du || ''}"></label>
+        <label class="fld">Faite le<input type="date" data-f="dd" value="${esc(r.dd || today())}" max="${today()}"></label>
+        ${coach ? '' : `<div class="fld">${T('As-tu eu mal pendant la séance ?', 'Avez-vous eu mal pendant la séance ?')}<div class="yn"><button class="btn ${r.pain === false ? 'on' : ''}" data-a="pain" data-x="0">Non</button><button class="btn ${r.pain === true ? 'skipon' : ''}" data-a="pain" data-x="1">Oui</button></div>${r.pain ? `<span class="small">${esc(T('Ton coach verra seulement « oui ». Explique-lui directement (téléphone, en séance).', 'Votre coach verra seulement « oui ». Expliquez-lui directement (téléphone, en séance).'))}</span>` : ''}</div>`}
+        <label class="fld">${coach ? 'Remarques (iront dans tes notes privées)' : T('Un mot pour ton coach (facultatif)', 'Un mot pour votre coach (facultatif)')}<textarea data-f="cm" maxlength="1000" placeholder="${coach ? 'Sensations, adaptations, à revoir…' : esc(T('Sensations, charges utilisées, ce qui était dur…', 'Sensations, charges utilisées, ce qui était dur…'))}">${esc(r.cm || '')}</textarea></label>
+      </div>
+      <button class="btn ghost" data-a="skipsess">${esc(T('Je n\'ai pas pu faire cette séance', 'Je n\'ai pas pu faire cette séance'))}</button></div>
+      <div class="stick"><div class="in"><button class="btn pri big" data-a="finish">✓ ${r.st === 'done' ? 'Enregistrer' : 'Terminer la séance'}</button></div></div>`;
+  }
+  function viewItem(s, b, it, L, x, coach) {
+    const st = x ? x.st : '', run = it.k === 'run', rest = restSec(it.rs);
+    let body = '';
+    if (st === 'mod') {
+      if (run) body = `<label class="fld">Durée<input data-f="it.du" data-x="${esc(it.id)}" value="${esc(x.du || '')}" placeholder="ex. 25 min"></label><label class="fld">Distance (m)<input inputmode="numeric" data-f="it.di" data-x="${esc(it.id)}" value="${esc(x.di || '')}"></label><label class="fld">Allure (min:s /km)<input data-f="it.pa" data-x="${esc(it.id)}" value="${esc(x.pa || '')}" placeholder="ex. 5:30"></label>`;
+      else body = `<div class="sets">${(x.sets || []).map((z, i) => `<span class="small">${b.ci ? 'Par tour' : 'Série ' + (i + 1)}</span><input inputmode="decimal" aria-label="Répétitions série ${i + 1}" data-f="set.r" data-x="${esc(it.id)}" data-i="${i}" value="${esc(z.r)}" placeholder="rép."><span>×</span><input inputmode="decimal" aria-label="Charge série ${i + 1}" data-f="set.l" data-x="${esc(it.id)}" data-i="${i}" value="${esc(z.l)}" placeholder="${esc(it.u || 'charge')}">`).join('')}</div>
+        ${b.ci ? '' : `<div class="row mt6"><button class="btn sm" data-a="setn" data-x="${esc(it.id)}" data-d="-1">− série</button><button class="btn sm" data-a="setn" data-x="${esc(it.id)}" data-d="1">＋ série</button>${it.u ? `<span class="hint">${esc(it.u)}</span>` : ''}</div>`}`;
+      if (coach) body += `<label class="fld">Note<input data-f="it.nt" data-x="${esc(it.id)}" maxlength="300" value="${esc(x.nt || '')}"></label>`;
+    }
+    if (st === 'skip') body = `<div class="reasons">${Object.entries(REASONS).map(([k, l]) => `<button class="btn sm ${x.rs === k ? 'on' : ''}" data-a="why" data-x="${esc(it.id)}" data-r="${k}">${esc(l)}</button>`).join('')}</div>${x.rs === 'douleur' && !coach ? `<p class="small">${esc(T('Parles-en directement à ton coach.', 'Parlez-en directement à votre coach.'))}</p>` : ''}`;
+    const tips = [it.op, it.cu].filter(Boolean);
+    return `<div class="card ex ${st ? 'st-' + st : ''}"><div class="row"><span class="nm">${esc(L)} · ${esc(it.n)}</span></div>
+      ${it.pr ? `<div class="pr">${esc(it.pr)}</div>` : ''}
+      ${it.eq ? `<div class="meta">🧰 ${esc(it.eq)}</div>` : ''}${it.no ? `<div class="meta">📝 ${esc(it.no)}</div>` : ''}${it.lt ? `<div class="meta">↺ Dernière fois : ${esc(it.lt)}</div>` : ''}
+      ${tips.length || it.v ? `<details><summary>Conseils${it.v ? ' et vidéo' : ''}</summary>${tips.map(t => `<p class="small">${esc(t)}</p>`).join('')}${it.v ? `<p><a href="${esc(it.v)}" target="_blank" rel="noopener noreferrer">▶ Voir la vidéo</a></p>` : ''}</details>` : ''}
+      <div class="acts"><button class="btn ${st === 'ok' ? 'on' : ''}" data-a="st" data-x="${esc(it.id)}" data-s="ok">✓ Fait</button><button class="btn ${st === 'mod' ? 'modon' : ''}" data-a="st" data-x="${esc(it.id)}" data-s="mod">✎ Modifié</button><button class="btn ${st === 'skip' ? 'skipon' : ''}" data-a="st" data-x="${esc(it.id)}" data-s="skip">✗ Pas fait</button></div>
+      ${body}${rest ? `<div class="row mt8"><button class="btn sm" data-a="timer" data-x="${rest}">⏱ Repos ${esc(it.rs)}</button></div>` : ''}</div>`;
+  }
+  function viewPaste() {
+    return `${bar('Coller un lien', true)}<div class="wrap"><div class="card"><p>${esc(T('Dans WhatsApp, garde le doigt sur le lien reçu › Copier. Puis colle-le ici.', 'Dans WhatsApp, gardez le doigt sur le lien reçu › Copier. Puis collez-le ici.'))}</p><textarea class="code" data-paste placeholder="https://…#P1z…"></textarea><div class="row mt10"><button class="btn pri" data-a="pastego">Ouvrir le programme</button></div></div></div>`;
+  }
+  let SEND = null;
+  function viewSend() {
+    if (!SEND) return `${bar('Envoi', true)}<div class="wrap"><div class="empty">Préparation…</div></div>`;
+    const coach = isCoach();
+    return `${bar(coach ? 'Envoyer à Coach Planner' : T('Envoyer à mon coach', 'Envoyer à mon coach'), true)}<div class="wrap">
+      <div class="card"><p>${coach ? 'Envoie ce message à toi-même (WhatsApp « Moi »), puis colle-le dans Coach Planner : <b>📥 Coller un retour</b>.' : esc(T('Envoie ce message à ton coach (WhatsApp, SMS…). Ne modifie pas la ligne qui commence par « CPR: ».', 'Envoyez ce message à votre coach (WhatsApp, SMS…). Ne modifiez pas la ligne qui commence par « CPR: ».'))}</p>
+      ${navigator.share ? '<button class="btn pri big" data-a="share">📤 Envoyer (WhatsApp…)</button>' : ''}
+      <button class="btn big mt8" data-a="copy">📋 Copier le message</button>
+      <details class="mt10"><summary>Voir le message</summary><textarea class="code" readonly>${esc(SEND.text)}</textarea></details></div>
+      <p class="hint">${esc(T('Tant que tu ne l\'as pas envoyé, tes séances restent marquées « à envoyer ».', 'Tant que vous ne l\'avez pas envoyé, vos séances restent marquées « à envoyer ».'))}</p></div>`;
+  }
+  function after() {
+    document.querySelectorAll('.chart .b[data-h]').forEach(el => { el.style.height = Math.max(2, Number(el.getAttribute('data-h')) || 0) + '%'; });
+  }
+
+  /* ---------- retour ---------- */
+  async function prepareSend() {
+    const P = prof(), U = unsent(); if (!U.length) { V.view = 'home'; render(); return; }
+    const obj = {f: 'cpr', v: PK.VERSION, m: P.m, p: P.id, at: new Date().toISOString(), s: U.map(r => ({id: r.sid, c: r.c, r: r.r, dd: r.dd, st: r.st, rpe: r.rpe, du: r.du, pain: r.pain === true, cm: r.cm,
+      it: Object.entries(r.it).filter(([, x]) => x.st).map(([id, x]) => ({id, st: x.st, sets: x.sets || [], du: x.du || '', di: x.di || '', pa: x.pa || '', rs: x.rs || '', nt: x.nt || ''})),
+      bk: Object.entries(r.bk).map(([id, fr]) => ({id, fr}))}))};
+    const token = await PK.encode('R', PK.cleanReturn(obj));
+    const lines = U.map(r => { const s = P.sess[r.sid], v = Object.values(r.it), n = k => v.filter(x => x.st === k).length;
+      return r.st === 'skip' ? `• ${s.t || 'Séance'}${s.d ? ` (prévue ${fmtDL(s.d)})` : ''} : pas faite` : `• ${s.t || 'Séance'}${s.d ? ` (prévue ${fmtDL(s.d)})` : ''} : faite le ${fmtD(r.dd)} · ✓${n('ok')} ✎${n('mod')} ✗${n('skip')}${r.rpe != null ? ` · effort ${r.rpe}/10` : ''}${r.du ? ` · ${r.du} min` : ''}`; });
+    const pain = !P.m || P.m === 'a' ? U.some(r => r.pain === true) : false;
+    const text = [`📱 Retour du carnet${P.m === 'c' ? '' : ' – ' + (P.n || '')}`, ...lines, pain ? '⚠ J\'ai eu mal pendant une séance : on en parle ?' : '', '', 'Code pour Coach Planner (ne pas modifier) :', 'CPR:' + token].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+    SEND = {text, ids: U.map(r => r.sid)}; render();
+  }
+  function markSent() { const now = new Date().toISOString(); SEND.ids.forEach(id => { const r = ST.res[id]; if (r) r.sent = now; }); save(); }
+  async function copyText(t) {
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(t); return true; } } catch (e) {}
+    const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.className = 'code'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok;
+  }
+
+  /* ---------- minuteur de repos ---------- */
+  let TM = null;
+  function timer(sec) { const el = document.getElementById('timer'); clearInterval(TM && TM.iv); const end = Date.now() + sec * 1000; el.hidden = false; el.classList.remove('done');
+    const tick = () => { const left = Math.max(0, Math.round((end - Date.now()) / 1000)); el.innerHTML = `<b>${Math.floor(left / 60)}:${pad(left % 60)}</b><button data-a="timer" data-x="${sec}">↺</button><button data-a="timeroff" aria-label="Fermer le minuteur">✕</button>`;
+      if (!left) { clearInterval(TM.iv); el.classList.add('done'); el.firstChild.textContent = 'C\'est reparti 💪'; try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} } };
+    TM = {iv: setInterval(tick, 500)}; tick(); }
+
+  /* ---------- actions ---------- */
+  const curS = () => (prof() || {sess: {}}).sess[V.sid];
+  function itemRes(s, id, create) { const r = res(s, create); if (!r) return null; return r.it[id] || (create ? (r.it[id] = {st: ''}) : null); }
+  function findItem(s, id) { for (const b of s.b) for (const it of b.i) if (it.id === id) return {b, it}; return null; }
+  const planned = it => (it.ps || []).map(z => ({r: z.r, l: z.l}));
+  const ACT = {
+    home() { V.view = 'home'; V.err = ''; SEND = null; render(); window.scrollTo(0, 0); },
+    open(el) { V.view = 'sess'; V.sid = el.dataset.x; render(); window.scrollTo(0, 0); },
+    prof(el) { if (ST.prof[el.dataset.x]) { ST.cur = el.dataset.x; save(); } render(); },
+    st(el) { const s = curS(), id = el.dataset.x, w = findItem(s, id); if (!w) return; const x = itemRes(s, id, true), k = el.dataset.s;
+      if (x.st === k) x.st = ''; else { x.st = k; if (k === 'mod' && !(x.sets && x.sets.length)) x.sets = w.b.ci ? planned(w.it).slice(0, 1) : planned(w.it); if (k === 'mod' && w.it.k !== 'run' && !x.sets.length) x.sets = [{r: '', l: ''}]; }
+      save(); render(); },
+    setn(el) { const s = curS(), x = itemRes(s, el.dataset.x, true); x.sets = x.sets || []; if (Number(el.dataset.d) > 0) x.sets.push(Object.assign({}, x.sets[x.sets.length - 1] || {r: '', l: ''})); else if (x.sets.length > 1) x.sets.pop(); save(); render(); },
+    why(el) { const s = curS(), x = itemRes(s, el.dataset.x, true); x.rs = x.rs === el.dataset.r ? '' : el.dataset.r; save(); render(); },
+    round(el) { const s = curS(), r = res(s, true), b = s.b.find(y => y.id === el.dataset.x); const v = (r.bk[b.id] != null ? r.bk[b.id] : b.ro) + Number(el.dataset.d); r.bk[b.id] = Math.max(0, Math.min(100, v)); save(); render(); },
+    allok() { const s = curS(), r = res(s, true); items(s).forEach(it => { if (!r.it[it.id] || !r.it[it.id].st) r.it[it.id] = {st: 'ok'}; }); save(); render(); toast('Exercices restants marqués « fait »'); },
+    rpe(el) { const s = curS(), r = res(s, true); const v = Number(el.dataset.x); r.rpe = r.rpe === v ? null : v; save(); render(); },
+    pain(el) { const s = curS(), r = res(s, true); r.pain = el.dataset.x === '1'; save(); render(); },
+    finish() { const s = curS(), r = res(s, true); if (!r.dd) r.dd = today(); r.st = 'done'; save(); V.view = 'home'; render(); window.scrollTo(0, 0); toast('Séance enregistrée ✓ Pense à l\'envoyer'); },
+    skipsess() { if (!window.confirm(T('Marquer cette séance comme « pas faite » ?', 'Marquer cette séance comme « pas faite » ?'))) return; const s = curS(), r = res(s, true); r.st = 'skip'; if (!r.dd) r.dd = today(); save(); V.view = 'home'; render(); },
+    send() { V.view = 'send'; SEND = null; render(); prepareSend().catch(e => { V.err = 'Préparation impossible : ' + e.message; V.view = 'home'; render(); }); },
+    share() { navigator.share({text: SEND.text}).then(() => { markSent(); toast('Envoyé ✓'); ACT.home(); }, e => { if (e && e.name !== 'AbortError') toast('Partage impossible : utilise « Copier le message »'); }); },
+    copy() { copyText(SEND.text).then(ok => { if (ok) { markSent(); toast('Message copié : colle-le dans WhatsApp'); } else toast('Copie impossible : ouvre « Voir le message » et copie-le à la main'); }); },
+    timer(el) { timer(Number(el.dataset.x) || 60); },
+    timeroff() { clearInterval(TM && TM.iv); document.getElementById('timer').hidden = true; },
+    paste() { V.view = 'paste'; render(); },
+    pastego() { const t = (document.querySelector('[data-paste]') || {}).value || ''; const m = t.match(/#(P\d{1,3}[zj]\.[A-Za-z0-9_-]+\.[0-9a-f]{8})/) || t.replace(/\s+/g, '').match(/(P\d{1,3}[zj]\.[A-Za-z0-9_-]+\.[0-9a-f]{8})/);
+      if (!m) { toast('Aucun programme trouvé dans ce texte'); return; } openToken(m[1]); },
+    wipe() { if (!window.confirm('Effacer toutes les séances et retours gardés sur ce téléphone ? (Les séances non envoyées seront perdues.)')) return; try { localStorage.removeItem(KEY); } catch (e) {} ST = {v: 1, prof: {}, res: {}, cur: ''}; V.view = 'home'; render(); },
+  };
+  const FIELD = {
+    du(s, v) { res(s, true).du = v === '' ? null : Math.max(1, Math.min(600, Math.round(Number(v)) || 0)) || null; },
+    dd(s, v) { if (/^\d{4}-\d{2}-\d{2}$/.test(v)) res(s, true).dd = v; },
+    cm(s, v) { res(s, true).cm = String(v).slice(0, 1000); },
+    'it.du'(s, v, el) { itemRes(s, el.dataset.x, true).du = String(v).slice(0, 20); },
+    'it.di'(s, v, el) { itemRes(s, el.dataset.x, true).di = String(v).slice(0, 10); },
+    'it.pa'(s, v, el) { itemRes(s, el.dataset.x, true).pa = String(v).slice(0, 10); },
+    'it.nt'(s, v, el) { itemRes(s, el.dataset.x, true).nt = String(v).slice(0, 300); },
+    'set.r'(s, v, el) { const x = itemRes(s, el.dataset.x, true), z = (x.sets || [])[Number(el.dataset.i)]; if (z) z.r = String(v).slice(0, 12); },
+    'set.l'(s, v, el) { const x = itemRes(s, el.dataset.x, true), z = (x.sets || [])[Number(el.dataset.i)]; if (z) z.l = String(v).slice(0, 12); },
+  };
+  document.addEventListener('click', ev => { const el = ev.target.closest('[data-a]'); if (!el || !ACT[el.dataset.a]) return; ev.preventDefault(); try { ACT[el.dataset.a](el); } catch (e) { console.error(e); toast('Oups, une erreur : réessaie'); } });
+  document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('[role="button"][data-a]')) { ev.preventDefault(); ev.target.click(); } });
+  document.addEventListener('input', ev => { const el = ev.target, f = el.dataset && el.dataset.f; if (!f || !FIELD[f]) return; const s = curS(); if (!s) return; FIELD[f](s, el.value, el); save(); });
+
+  /* ---------- démarrage ---------- */
+  async function openToken(token) {
+    try { const r = await receive(token); V.err = ''; V.view = 'home';
+      toast(r.older && !r.added && !r.updated ? 'Lien plus ancien : ton carnet a déjà une version plus récente' : `Programme reçu : ${r.n} séance(s)${r.updated ? ` · ${r.updated} mise(s) à jour` : ''}`); }
+    catch (e) { V.err = 'Ce lien n\'a pas pu être lu : ' + e.message + '. Redemande-le à ton coach.'; V.view = 'home'; }
+    render();
+  }
+  load();
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  const h = location.hash.slice(1);
+  if (h) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} openToken(h); } else render();
+  window.addEventListener('hashchange', () => { const t = location.hash.slice(1); if (t) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} openToken(t); } });
+})();
+</script>
+</body>
+</html>
