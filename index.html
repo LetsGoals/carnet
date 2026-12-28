@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dV9jvKv2BRZGwyUU1SpsmfIOZDu4AqH2bQ7IUEDlvfQ='; style-src 'sha256-SDSw9rNwsDsMRk43r+r6ZnsbsBsBq2e7cI1rhnyI+4g='; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uW1rSZXvdA8Jg3NEBeiwaZwEYMmB64Um4QIPTox53f4='; style-src 'sha256-oMVI2k3jFP2Fy21j/lQMnI7JhVKGIjAfJE4pLDBNP70='; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -108,6 +108,22 @@ textarea.code{width:100%;min-height:120px;font:12px ui-monospace,Menlo,monospace
 .mt8{margin-top:8px}
 .mt10{margin-top:10px}
 .yn5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pt{background:var(--bg);border-radius:10px;padding:8px 10px}
+.pt p{margin:6px 0}
+.pt ol{margin:6px 0;padding-left:22px}
+/* ================= échelle d'effort (RPE) : couleurs communes à Coach Planner et au carnet ================= */
+.rpe-c0{background:#dbe5f1;color:#111}.rpe-c1{background:#95b3d7;color:#111}
+.rpe-c2,.rpe-c3{background:#92d050;color:#111}.rpe-c4,.rpe-c5{background:#ffef3e;color:#111}
+.rpe-c6{background:#ffc000;color:#111}.rpe-c7{background:#ffb000;color:#111}.rpe-c8{background:#ff9d1f;color:#111}
+.rpe-c9{background:#d90000;color:#fff}.rpe-c10{background:#8f0000;color:#fff}
+.rpe-l{display:flex;flex-direction:column;gap:3px}
+.rpe-l button,.rpe-l .rpe-row{display:grid;grid-template-columns:34px 26px 1fr;gap:6px;align-items:center;width:100%;min-height:44px;padding:5px 10px;border:2px solid transparent;border-radius:9px;text-align:left;font:inherit;line-height:1.25}
+.rpe-l button{cursor:pointer}
+.rpe-l i{font-style:normal;font-size:23px}
+.rpe-l b{font-size:17px;font-variant-numeric:tabular-nums}
+.rpe-l span{font-weight:700;font-size:14px}
+.rpe-l small{display:block;font-weight:400;font-size:12.5px}
+.rpe-l button.on{border-color:#111}
 </style>
 </head>
 <body>
@@ -133,7 +149,8 @@ const PK = (() => {
   /* 5.6 : champs ajoutés sans changer de version (une version plus ancienne les ignore simplement) :
      programme : exercice rr = répétitions en réserve visées, bloc rp = RPE visé ;
      retour : exercice rr = réserve réelle, bloc rp = RPE ressenti, séance fo = questionnaire de forme (1 à 5),
-     ac = autres activités (tennis, match…) : {id, d, k, l, du, rpe} */
+     ac = autres activités (tennis, match…) : {id, d, k, l, du, rpe}
+     5.7 : exercice pt = protocole {n nom, h mode d'emploi, ri pause entre paliers (s), s paliers (textes)}, présent seulement s'il y en a un */
 
   /* ---------- encodage ---------- */
   const utf8 = s => new TextEncoder().encode(s);
@@ -217,7 +234,9 @@ const PK = (() => {
   const sets = v => ar(v, LIM.sets).map(z => ({r: str(ob(z).r, 12), l: str(ob(z).l, 12)}));
 
   function cleanItem(o) {
-    o = ob(o); return {id: id(o.id), n: str(o.n, 120), k: one(o.k, ['run', 'exo'], 'exo'), pr: str(o.pr, 300), eq: str(o.eq, 80), no: str(o.no, 500), op: str(o.op, 500), cu: str(o.cu, 500), tp: str(o.tp, 300), v: video(o.v), lt: str(o.lt, 140), rs: str(o.rs, 20), u: str(o.u, 6), ps: sets(o.ps), rr: int(o.rr, 0, 10)};
+    o = ob(o); const x = {id: id(o.id), n: str(o.n, 120), k: one(o.k, ['run', 'exo'], 'exo'), pr: str(o.pr, 300), eq: str(o.eq, 80), no: str(o.no, 500), op: str(o.op, 500), cu: str(o.cu, 500), tp: str(o.tp, 300), v: video(o.v), lt: str(o.lt, 140), rs: str(o.rs, 20), u: str(o.u, 6), ps: sets(o.ps), rr: int(o.rr, 0, 10)};
+    const p = ob(o.pt); if (str(p.n, 80)) x.pt = {n: str(p.n, 80), h: str(p.h, 600), ri: int(p.ri, 1, 900), s: ar(p.s, LIM.sets).map(t => str(t, 160)).filter(Boolean)};
+    return x;
   }
   function cleanBlock(o) {
     o = ob(o); return {id: id(o.id), n: str(o.n, 80), ci: o.ci === true, f: str(o.f, 30), x: str(o.x, 600), ro: int(o.ro, 0, 100), rp: int(o.rp, 0, 10), i: ar(o.i, LIM.items).map(cleanItem).filter(x => x.id)};
@@ -254,6 +273,27 @@ const PK = (() => {
   return {VERSION, LIM, REASONS, ACTS, encode, decode, findReturns, crc32, cleanPacket, cleanReturn, cleanSession, video};
 })();
 
+/* ---- shared/rpe.js ---- */
+/* ============ Échelle d'effort (RPE 0-10) ============
+   Une seule définition, incluse telle quelle dans Coach Planner ET dans la page Carnet : le coach et le coaché
+   voient toujours les mêmes mots, visages et couleurs (couleurs : styles/rpe.css, classes rpe-c0 à rpe-c10).
+   Source : échelle de Borg CR-10 fournie par Alexis (28/12/2026). Seul le chiffre est enregistré. */
+const RPE_SCALE = [
+  ['😴', 'Aucun effort', 'Je dors'],
+  ['👍', 'Très très facile', 'Je regarde la TV en mangeant des chips'],
+  ['😎', 'Très facile', 'Je suis bien et je peux maintenir ce rythme toute la journée'],
+  ['🙂', 'Facile', 'Je suis toujours bien, mais je respire un peu plus difficilement'],
+  ['😊', 'Effort modéré', 'Je transpire un peu, mais je me sens bien et je peux tenir une conversation sans problème'],
+  ['😅', 'Moyen', 'Légèrement fatigant : je transpire un peu plus, mais je peux toujours parler facilement'],
+  ['😓', 'Un peu difficile', 'Je suis un peu essoufflé et j\'ai du mal à finir mes phrases. Je transpire vraiment'],
+  ['🥵', 'Difficile', 'Je peux toujours parler, mais je n\'en ai pas envie. Je transpire abondamment'],
+  ['😫', 'Très difficile', 'Je peux seulement grogner pour répondre et je ne tiens ce rythme que peu de temps'],
+  ['😖', 'Très très difficile', 'Je vais probablement tomber d\'épuisement bientôt'],
+  ['😵', 'Maximal', 'Je suis tombé !'],
+].map(([e, l, d], n) => ({n, e, l, d}));
+const RPE_LABELS = RPE_SCALE.map(x => `${x.n} ${x.e} ${x.l}`);   /* listes déroulantes */
+const rpeOf = v => (v === '' || v == null ? null : RPE_SCALE[Math.round(Number(String(v).replace(',', '.')))] || null);
+
 /* ---- carnet.js ---- */
 /* ============ Carnet d'entraînement (téléphone) ============
    Page fixe, sans serveur ni compte : le programme arrive dans le lien (après le « # »), est gardé dans le
@@ -274,7 +314,8 @@ const PK = (() => {
   const fmtDL = s => { if (!s) return ''; const d = toD(s); return `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}`; };
   const fmtD = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return `${d}/${m}`; };
   const REASONS = {fatigue: 'Fatigue', temps: 'Pas le temps', materiel: 'Pas le matériel', dur: 'Trop difficile', douleur: 'Douleur / gêne', autre: 'Autre'};
-  const RPE = ['Repos', 'Très très facile', 'Facile', 'Modéré', 'Un peu difficile', 'Difficile', 'Difficile +', 'Très difficile', 'Très très difficile', 'Quasi maximal', 'Maximal'];
+  /* échelle d'effort (shared/rpe.js) : toute l'échelle tant que rien n'est choisi, puis seulement la ligne choisie (la toucher rouvre l'échelle) */
+  const rpeList = (act, val, attrs = {}) => `<div class="rpe-l">${RPE_SCALE.filter(x => val == null || x.n === val).map(x => `<button type="button" class="rpe-c${x.n} ${val === x.n ? 'on' : ''}" aria-pressed="${val === x.n}" data-a="${act}" data-x="${esc(attrs.x != null ? attrs.x : x.n)}" data-v="${x.n}"><i aria-hidden="true">${x.e}</i><b>${x.n}</b><span>${esc(x.l)}<small>${esc(x.d)}</small></span></button>`).join('')}</div>${val != null ? '<span class="small hint">Touche la ligne pour changer.</span>'.replace('Touche', T('Touche', 'Touchez')) : ''}`;
 
   /* ---------- identité visuelle (nom, couleur, logo) : balises meta remplies par Coach Planner ---------- */
   const meta = n => { const m = document.querySelector(`meta[name="${n}"]`); return m ? m.getAttribute('content') || '' : ''; };
@@ -395,7 +436,7 @@ const PK = (() => {
       <label class="fld">Précision (facultatif)<input data-f="act.l" maxlength="40" value="${esc(a.l || '')}" placeholder="ex. tournoi, padel"></label>
       <label class="fld">Date<input type="date" data-f="act.d" value="${esc(a.d || today())}" max="${today()}"></label>
       <label class="fld">Durée (min)<input type="number" inputmode="numeric" min="1" max="600" data-f="act.du" value="${a.du || ''}"></label>
-      <div class="fld">${T('Effort ressenti (0 = repos, 10 = maximal)', 'Effort ressenti (0 = repos, 10 = maximal)')}<div class="rpe">${RPE.map((l, i) => `<button class="btn ${a.rpe === i ? 'on' : ''}" data-a="actrpe" data-x="${i}" title="${esc(l)}">${i}</button>`).join('')}</div></div>
+      <div class="fld">${T('Effort ressenti (0 = repos, 10 = maximal)', 'Effort ressenti (0 = repos, 10 = maximal)')}${rpeList('actrpe', a.rpe)}</div>
       <div class="row mt10"><button class="btn pri" data-a="actsave">Enregistrer</button>${a.id && ST.act[a.id] ? '<span class="sp"></span><button class="btn ghost" data-a="actdel">Supprimer</button>' : ''}</div></div></div>`;
   }
   function viewGame(g) {
@@ -416,18 +457,18 @@ const PK = (() => {
     const r = res(s, false) || {it: {}, bk: {}}, coach = isCoach(), locked = r.st && r.sent && r.upd <= r.sent;
     const blocks = s.b.map((b, bi) => { const L = String.fromCharCode(65 + (bi % 26));
       const circ = b.ci ? `<div class="circ"><b>🔁 ${esc(b.f || 'Circuit')}</b><br>${esc(b.x)}${b.ro ? `<div class="row mt8"><span>${b.f === 'Biset / superset' ? 'Séries' : 'Tours'} faits</span><span class="sp"></span><button class="btn sm" data-a="round" data-x="${esc(b.id)}" data-d="-1" aria-label="Un de moins">−</button><b data-rounds="${esc(b.id)}">${r.bk[b.id] != null ? r.bk[b.id] : b.ro}</b> / ${b.ro}<button class="btn sm" data-a="round" data-x="${esc(b.id)}" data-d="1" aria-label="Un de plus">＋</button></div>` : ''}</div>` : '';
-      const bq = b.rp != null ? `<div class="card"><div class="fld mt0">${esc(T(`Effort ressenti sur le bloc ${L} (visé : ${b.rp}/10)`, `Effort ressenti sur le bloc ${L} (visé : ${b.rp}/10)`))}<div class="rpe">${RPE.map((l, i) => `<button class="btn ${(r.bp || {})[b.id] === i ? 'on' : ''}" data-a="brpe" data-x="${esc(b.id)}" data-v="${i}" title="${esc(l)}">${i}</button>`).join('')}</div><span class="small hint">Facultatif</span></div></div>` : '';
+      const bq = b.rp != null ? `<div class="card"><details data-bq="${esc(b.id)}"${(r.bp || {})[b.id] != null ? ' open' : ''}><summary>${esc(`Effort ressenti sur le bloc ${L} (visé : ${b.rp}/10 ${RPE_SCALE[b.rp].e}) – facultatif`)}</summary><div class="mt8">${rpeList('brpe', (r.bp || {})[b.id], {x: b.id})}</div></details></div>` : '';
       return `<div class="blk">${L} · ${esc(b.n)}</div>${circ}${b.i.map((it, ii) => viewItem(s, b, it, `${L}${ii + 1}`, r.it[it.id] || null, coach)).join('')}${bq}`; }).join('');
     const rpe = r.rpe;
     return `${bar(s.t || 'Séance', true)}<div class="wrap">
-      <div class="card"><div class="hint">${coach && s.cn ? esc(s.cn) + ' · ' : ''}${s.d ? fmtDL(s.d) : 'quand tu veux'}${s.du ? ' · ⏱ ' + s.du + ' min' : ''}${s.rp != null ? ' · effort visé ' + s.rp + '/10' : ''}</div>
+      <div class="card"><div class="hint">${coach && s.cn ? esc(s.cn) + ' · ' : ''}${s.d ? fmtDL(s.d) : 'quand tu veux'}${s.du ? ' · ⏱ ' + s.du + ' min' : ''}${s.rp != null ? ` · effort visé ${s.rp}/10 ${RPE_SCALE[s.rp].e} ${RPE_SCALE[s.rp].l.toLowerCase()}` : ''}</div>
         ${s.ins ? `<p class="mt8">💬 ${esc(s.ins).replace(/\n/g, '<br>')}</p>` : ''}
         ${locked ? `<div class="alert ok mt10">Retour envoyé ✓. Tu peux encore corriger puis renvoyer.</div>` : ''}
         <div class="row mt10"><button class="btn sm" data-a="allok">✓ Tout comme prévu</button></div></div>
       ${coach ? '' : `<div class="card"><details${Object.keys(r.fo || {}).length ? ' open' : ''}><summary>😊 ${esc(T('Ma forme du jour (facultatif)', 'Ma forme du jour (facultatif)'))}</summary><p class="small hint">1 = très bien · 5 = très mauvais</p>${FORME.map(([k, l]) => `<div class="fld mt6">${l}<div class="yn5">${[1, 2, 3, 4, 5].map(v => `<button class="btn sm ${(r.fo || {})[k] === v ? 'on' : ''}" data-a="fo" data-x="${k}" data-v="${v}">${v}</button>`).join('')}</div></div>`).join('')}</details></div>`}
       ${blocks}
       <div class="card"><h2>${coach ? 'Fin de séance' : T('Après la séance', 'Après la séance')}</h2>
-        <div class="fld">${coach ? 'Effort ressenti par le coaché (0 à 10)' : T('Effort ressenti (0 = repos, 10 = maximal)', 'Effort ressenti (0 = repos, 10 = maximal)')}<div class="rpe">${RPE.map((l, i) => `<button class="btn ${rpe === i ? 'on' : ''}" data-a="rpe" data-x="${i}" title="${esc(l)}">${i}</button>`).join('')}</div><span class="small" data-rpelabel>${rpe != null ? esc(RPE[rpe]) : ''}</span></div>
+        <div class="fld">${coach ? 'Effort ressenti par le coaché (0 à 10)' : T('Effort ressenti (0 = repos, 10 = maximal)', 'Effort ressenti (0 = repos, 10 = maximal)')}${rpeList('rpe', rpe)}</div>
         <label class="fld">Durée réelle (min)<input type="number" inputmode="numeric" min="1" max="600" data-f="du" value="${r.du != null ? r.du : ''}" placeholder="${s.du || ''}"></label>
         <label class="fld">Faite le<input type="date" data-f="dd" value="${esc(r.dd || today())}" max="${today()}"></label>
         ${coach ? '' : `<div class="fld">${T('As-tu eu mal pendant la séance ?', 'Avez-vous eu mal pendant la séance ?')}<div class="yn"><button class="btn ${r.pain === false ? 'on' : ''}" data-a="pain" data-x="0">Non</button><button class="btn ${r.pain === true ? 'skipon' : ''}" data-a="pain" data-x="1">Oui</button></div>${r.pain ? `<span class="small">${esc(T('Ton coach verra seulement « oui ». Explique-lui directement (téléphone, en séance).', 'Votre coach verra seulement « oui ». Expliquez-lui directement (téléphone, en séance).'))}</span>` : ''}</div>`}
@@ -451,6 +492,7 @@ const PK = (() => {
     return `<div class="card ex ${st ? 'st-' + st : ''}"><div class="row"><span class="nm">${esc(L)} · ${esc(it.n)}</span></div>
       ${it.pr ? `<div class="pr">${esc(it.pr)}</div>` : ''}${it.rr != null ? `<div class="meta">🎯 ${esc(T(`Garde ${it.rr} répétition${it.rr > 1 ? 's' : ''} en réserve`, `Gardez ${it.rr} répétition${it.rr > 1 ? 's' : ''} en réserve`))}${it.rr === 0 ? ' (jusqu\'à l\'échec technique)' : ''}</div>` : ''}
       ${it.eq ? `<div class="meta">🧰 ${esc(it.eq)}</div>` : ''}${it.no ? `<div class="meta">📝 ${esc(it.no)}</div>` : ''}${it.lt ? `<div class="meta">↺ Dernière fois : ${esc(it.lt)}</div>` : ''}
+      ${it.pt ? `<details class="pt" open><summary>💪 Comment faire : ${esc(it.pt.n)}</summary>${it.pt.h ? `<p class="small">${esc(it.pt.h)}</p>` : ''}${it.pt.s.length ? `<ol class="small">${it.pt.s.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}${it.pt.ri ? `<button class="btn sm" data-a="timer" data-x="${it.pt.ri}">⏱ Pause ${it.pt.ri} s</button>` : ''}</details>` : ''}
       ${tips.length || it.v ? `<details><summary>Conseils${it.v ? ' et vidéo' : ''}</summary>${tips.map(t => `<p class="small">${esc(t)}</p>`).join('')}${it.v ? `<p><a href="${esc(it.v)}" target="_blank" rel="noopener noreferrer">▶ Voir la vidéo</a></p>` : ''}</details>` : ''}
       <div class="acts"><button class="btn ${st === 'ok' ? 'on' : ''}" data-a="st" data-x="${esc(it.id)}" data-s="ok">✓ Fait</button><button class="btn ${st === 'mod' ? 'modon' : ''}" data-a="st" data-x="${esc(it.id)}" data-s="mod">✎ Modifié</button><button class="btn ${st === 'skip' ? 'skipon' : ''}" data-a="st" data-x="${esc(it.id)}" data-s="skip">✗ Pas fait</button></div>
       ${rirQ}${body}${rest ? `<div class="row mt8"><button class="btn sm" data-a="timer" data-x="${rest}">⏱ Repos ${esc(it.rs)}</button></div>` : ''}</div>`;
